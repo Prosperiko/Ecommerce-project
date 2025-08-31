@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Store</title></head>
+<body>
+  <h1>Welcome to My Store</h1>
+  <ul>
+    {% for product in products %}
+      <li>
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <strong>${{ product.price }}</strong>
+        <img src=`${{ product.image }}` alt="Logp">
+
+        <form action="{% url 'cart_add' product.id %}" method="post" style="margin-top:8px;">
+        {% csrf_token %}
+        <input type="number" name="qty" value="1" min="1">
+        <button type="submit">Add to Cart</button>
+      </li>
+      
+    {% endfor %}
+  </ul>
+</body>
+</html>
