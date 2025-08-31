@@ -39,14 +39,14 @@ class Cart:
         """
         product_ids = self.cart.keys()
 
-        products = Product.objects.filter(id__in=product_ids)        # fetch their Product rows in one query
+        products = Product.objects.filter(id__in=product_ids)       
         cart_copy = self.cart.copy()
         for product in products:
             item = cart_copy[str(product.id)]
-            item['product'] = product                                # attach full product object for templates
-            item['price'] = Decimal(item['price'])                   # convert saved string back to Decimal
-            item['subtotal'] = item['price'] * item['qty']           # compute per-line total
-            yield item                                               # yield dicts like {'product':..., 'qty':..., 'price':..., 'subtotal':...}
+            item['product'] = product                               
+            item['price'] = Decimal(item['price'])                   
+            item['subtotal'] = item['price'] * item['qty']           
+            yield item                                              
 
     def __len__(self):
         """
@@ -61,8 +61,5 @@ class Cart:
         return sum(Decimal(item['price']) * item['qty'] for item in self.cart.values())
 
     def clear(self):
-        """
-        Empty the cart (e.g., after checkout).
-        """
         self.session[CART_SESSION_ID] = {}
         self.ses
