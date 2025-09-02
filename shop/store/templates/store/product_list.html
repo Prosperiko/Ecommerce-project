@@ -9,7 +9,8 @@
         <h3>{{ product.name }}</h3>
         <p>{{ product.description }}</p>
         <strong>${{ product.price }}</strong>
-        <img src=`${{ product.image }}` alt="Logp">
+        <img style="max-width: 800px" src="{{ product.image.url }}" alt="Logp">
+      
 
         <form action="{% url 'cart_add' product.id %}" method="post" style="margin-top:8px;">
         {% csrf_token %}
