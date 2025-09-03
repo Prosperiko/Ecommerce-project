@@ -1,11 +1,13 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CutyRealm - Beauty Beyond Imagination</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./style.css">
+    
 </head>
 <body>
     <nav class="navbar">
@@ -19,6 +21,7 @@
             <li><a href="#">About</a></li>
             <li><a href="#">Blog</a></li>
             <li><a href="#">Contact</a></li>
+            <li><a href="{% url 'admin:index' %}">Admin</a></li>
         </ul>
     </nav>
     
@@ -26,7 +29,7 @@
         <div class="hero-content">
             <h2>Discover Your <span>Natural Beauty</span> With CutyRealm</h2>
             <p>Experience the finest selection of beauty products crafted with love and care to enhance your natural radiance. Our cruelty-free, organic products are designed to make you feel confident in your own skin.</p>
-            <a href="#" class="btn">Shop Now</a>
+            <a href="{% url 'sign_up' %}" class="btn">Shop Now</a>
         </div>
         <div class="hero-image">
             <img src="" alt="Beauty Products">
