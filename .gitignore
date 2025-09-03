@@ -1,2 +1,5 @@
 # Virtual environments
 venv
+
+#pycache to avoid unnecessary commits
+__pycache__
