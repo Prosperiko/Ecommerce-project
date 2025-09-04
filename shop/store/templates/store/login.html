@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
 </head>
-<body>
-    <h1>
-        This is the login page
-    </h1>
+    <body>
+        <h1>
+            This is the login page
+        </h1>
 
-    <form action="{% url 'product_list' %}" method="post" style="margin-top:8px;">
-        {% csrf_token %}
-        <button type="submit">Login</button>
-    </form>
-    <p>Sign up here if no account for u.. <a href="{% url 'sign_up' %}">Click Here</a></p>
-</body>
+        <form action="{% url 'product_list' %}" method="post" style="margin-top:8px;">
+            {% csrf_token %}
+            <button type="submit">Login</button>
+        </form>
+        <p>Sign up here if no account for u.. <a href="{% url 'sign_up' %}">Click Here</a></p>
+    </body>
 </html>
