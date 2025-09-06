@@ -3,13 +3,15 @@
 <head><title>My Store</title></head>
 <body>
   <h1>Welcome to My Store</h1>
-  <ul>
+  <ul style="display: grid; gap: 2rem; grid-template-columns: 1fr 1fr 1fr;">
     {% for product in products %}
       <li>
         <h3>{{ product.name }}</h3>
         <p>{{ product.description }}</p>
         <strong>${{ product.price }}</strong>
-        <img style="max-width: 300px" src="{{ product.image.url }}" alt="Logp">
+        
+        <img style="max-width: 300px; max-height: 300px" src="{{ product.image.url }}" alt="Logp">
+        <p><strong>Stock: {{ product.stock }}</strong></p>
       
 
         <form action="{% url 'cart_add' product.id %}" method="post" style="margin-top:8px;">
