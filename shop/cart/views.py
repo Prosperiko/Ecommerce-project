@@ -37,3 +37,4 @@ def cart_detail(request):
         'cart_count': len(cart),                                   
         'cart_total': cart.get_total_price(),                      
     })
+#
