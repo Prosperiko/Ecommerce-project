@@ -31,7 +31,7 @@
             </div>
             <ul class="nav-links">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Shop</a></li>
+                <li><a href="{% url 'login' %}">Shop</a></li>
                 <li><a href="#">Collections</a></li>
                 <li><a href="#">New Arrivals</a></li>
                 <li><a href="{% url 'admin:index' %}">Admin</a></li>
@@ -39,7 +39,9 @@
             <div class="nav-actions">
                 <button class="icon-btn"><i data-feather="search"></i></button>
                 <button class="icon-btn"><i data-feather="user"></i></button>
-                <button class="icon-btn"><i data-feather="shopping-cart"></i></button>
+                <a href="{% url 'cart_detail' %}">
+                    <button class="icon-btn"><i data-feather="shopping-cart"></i></button>
+                </a>
                 <button class="icon-btn menu-toggle"><i class='bx bx-menu'></i></button>
             </div>
         </nav>

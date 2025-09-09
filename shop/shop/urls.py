@@ -24,9 +24,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.homepage, name='homepage'),
-    path('login/', views.login, name='login'),
-    path('sign_up/', views.sign_up, name='sign_up'),
-    path('products/', views.product_list, name='product_list'),
+    path('', include('store.urls')),
     path('cart/', include('cart.urls')),
 ] 
 urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

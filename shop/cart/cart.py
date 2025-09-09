@@ -62,4 +62,4 @@ class Cart:
 
     def clear(self):
         self.session[CART_SESSION_ID] = {}
-        self.ses
+        self.session.modified = True
